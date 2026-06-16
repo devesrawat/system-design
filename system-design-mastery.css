@@ -154,6 +154,7 @@ nav a .icon { font-size: 15px; width: 20px; text-align: center; }
 .cal-post .topic { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
 .cal-post .hook { font-size: 12px; color: var(--text2); line-height: 1.5; }
 .cal-post .pillar { font-size: 10px; padding: 2px 8px; border-radius: 9px; margin-top: 6px; display: inline-block; font-weight: 600; }
+.cal-post.published { border: 1px solid rgba(16,185,129,.35); background: rgba(16,185,129,.06); }
 
 /* MENTAL MODEL */
 .tree-node { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; text-align: center; font-size: 13px; font-weight: 600; position: relative; }

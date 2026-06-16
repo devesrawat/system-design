@@ -34,10 +34,12 @@
     <a onclick="nav('phase4')"><span class="icon">🏢</span> Phase 4 · Fractional CTO</a>
 
     <div class="nav-section">Tools</div>
+    <a onclick="nav('radio')"><span class="icon">📐</span> RADIO + Clear Hire Rubric</a>
     <a onclick="nav('questions')"><span class="icon">❓</span> 30 Interview Questions</a>
     <a onclick="nav('mental')"><span class="icon">🧠</span> Mental Model Tree</a>
     <a onclick="nav('calendar')"><span class="icon">📅</span> Content Calendar</a>
     <a onclick="nav('toolkit')"><span class="icon">🔧</span> CTO Toolkit</a>
+    <a onclick="nav('success')"><span class="icon">🏆</span> 100% Success Path</a>
   </nav>
 </aside>
 
@@ -111,28 +113,50 @@
     </div>
   </div>
 
+  <div class="card" style="margin-bottom:24px">
+    <h3>Weekly Operating System (non-negotiables)</h3>
+    <div class="grid grid-2" style="margin-top:8px;gap:12px">
+      <div style="padding:14px;background:var(--bg3);border-radius:10px;font-size:13px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Mon–Thu · Deep work (10 hrs)</strong><br>
+        DDIA/practice block · 1 mock design (45 min timed) · 1 question deep-dive with written framework
+      </div>
+      <div style="padding:14px;background:var(--bg3);border-radius:10px;font-size:13px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Fri · Publish + network (3 hrs)</strong><br>
+        Ship LinkedIn post · Reply to every comment in first 2 hrs · 3 warm DMs with specific value
+      </div>
+      <div style="padding:14px;background:var(--bg3);border-radius:10px;font-size:13px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Sat · Calibration (2 hrs)</strong><br>
+        Self-grade last mock using Clear Hire rubric · Update mental model tree · Log one production war story
+      </div>
+      <div style="padding:14px;background:var(--bg3);border-radius:10px;font-size:13px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--text)">Sun · Review (1 hr)</strong><br>
+        Check dashboard metrics · Plan next week tasks · One peer mock (bi-weekly from Wk 7)
+      </div>
+    </div>
+  </div>
+
   <div class="card">
-    <h3>Success Metrics Tracker</h3>
+    <h3>Success Metrics Tracker <span style="font-size:11px;color:var(--text3);font-weight:400">— click to update</span></h3>
     <div class="grid grid-4" style="margin-top:8px">
-      <div style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px">
-        <div style="font-size:28px;font-weight:800;color:var(--green)">0</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:4px">FANG Questions Solved</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 30 "Clear Hire"</div>
+      <div class="metric-card" onclick="editMetric('clearHireQs')" style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px;cursor:pointer">
+        <div style="font-size:28px;font-weight:800;color:var(--green)" id="metric-clearHireQs">0</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Clear Hire Questions</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 30 at "strong hire"</div>
       </div>
-      <div style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px">
-        <div style="font-size:28px;font-weight:800;color:var(--accent)">0</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:4px">LinkedIn Reach (warm base: 2K)</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 2K → 10K+ impressions/post</div>
+      <div class="metric-card" onclick="editMetric('linkedinReach')" style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px;cursor:pointer">
+        <div style="font-size:28px;font-weight:800;color:var(--accent)" id="metric-linkedinReach">0</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">LinkedIn Impressions (best post)</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 10K+ from 2K base</div>
       </div>
-      <div style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px">
-        <div style="font-size:28px;font-weight:800;color:var(--yellow)">0</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:4px">Startup DMs</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 3+ inbound</div>
+      <div class="metric-card" onclick="editMetric('ctoDms')" style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px;cursor:pointer">
+        <div style="font-size:28px;font-weight:800;color:var(--yellow)" id="metric-ctoDms">0</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Inbound CTO Inquiries</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 3+ qualified</div>
       </div>
-      <div style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px">
-        <div style="font-size:28px;font-weight:800;color:var(--accent2)">0</div>
-        <div style="font-size:12px;color:var(--text2);margin-top:4px">Speaking Invites</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 1 panel/podcast</div>
+      <div class="metric-card" onclick="editMetric('speaking')" style="text-align:center;padding:16px;background:var(--bg3);border-radius:10px;cursor:pointer">
+        <div style="font-size:28px;font-weight:800;color:var(--accent2)" id="metric-speaking">0</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Speaking / Podcast Invites</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Target: 1+ accepted</div>
       </div>
     </div>
   </div>
@@ -197,7 +221,7 @@
 <!-- PHASE 3 -->
 <div class="page" id="page-phase3">
   <div class="topbar">
-    <div class="page-title"><h2>Phase 3 · Authority Building</h2><p>Weeks 7–24 · LinkedIn thought leadership running parallel to interview prep</p></div>
+    <div class="page-title"><h2>Phase 3 · Authority Building</h2><p>Weeks 7–24 · LinkedIn thought leadership — runs parallel to Phases 2 &amp; 4</p></div>
     <span class="badge badge-yellow">Weeks 7–24</span>
   </div>
   <div class="grid" id="phase3-weeks"></div>
@@ -210,6 +234,22 @@
     <span class="badge badge-purple">Weeks 13–24</span>
   </div>
   <div class="grid" id="phase4-weeks"></div>
+</div>
+
+<!-- RADIO + RUBRIC -->
+<div class="page" id="page-radio">
+  <div class="topbar">
+    <div class="page-title"><h2>RADIO Framework + Clear Hire Rubric</h2><p>The interview operating system used at FANG — and how to self-grade to top 1%</p></div>
+  </div>
+  <div id="radio-content"></div>
+</div>
+
+<!-- SUCCESS PATH -->
+<div class="page" id="page-success">
+  <div class="topbar">
+    <div class="page-title"><h2>100% Success Path</h2><p>Gate criteria for each phase — do not advance until every gate is green</p></div>
+  </div>
+  <div id="success-content"></div>
 </div>
 
 <!-- QUESTIONS -->
@@ -286,10 +326,10 @@ const WEEKS = [
   { id:'w11', phase:2, title:'ML Infrastructure & Search Systems', tasks:['Practice Q19-22 (Hard): Search engine, Recommendation system, Ad click aggregator, ML feature store','Understand: How Anthropic/OpenAI handle model serving at scale','Trade-off: Batch vs online feature computation','LinkedIn Friday: "What Anthropic\'s system design looks like (educated guess)"'] },
   { id:'w12', phase:2, title:'Nightmare Scenarios & Final Calibration', tasks:['Practice Q23-25 (Hard): Distributed tracing, Consensus under Byzantine failures, Geo-distributed DB','Practice Q26-30 (Nightmare): Full-stack chaos scenarios','Run 3 full mock interviews — 45 min each','Grade each: hired / maybe / no-hire with specific reasons','Final rubric check: Am I at "clear hire" level?'] },
   // Phase 3 sample weeks (w7-w24 subset for display)
-  { id:'w13', phase:3, title:'Fractional CTO: First Diagnostic Framework', tasks:['Build: 30-point architecture health check template','Research: Top 5 BFSI startups your 2K-connection network already touches (tech stack analysis)','Create "cost of delay" calculator for tech debt','LinkedIn Monday: "The 3 architectural decisions that kill BFSI startups"','DM 5 founders already in your network — you don\'t need cold outreach, you need to activate warm ties'] },
-  { id:'w14', phase:3, title:'$1M→$10M Architecture Pivot Playbook', tasks:['Document the exact moment a startup needs a DB migration','Case study: Build $1M→$10M pivot plan (monolith → services)','Payment system India case study: UPI, NACH, reconciliation at scale','LinkedIn Monday: "When to split your monolith (and when not to)"','Launch fractional CTO services page — announce it directly to your 2K connections, not a cold audience'] },
-  { id:'w15', phase:3, title:'BFSI Regulatory Architecture', tasks:['Map DPDP Act requirements to system design decisions','PCI-DSS: What it means for your data store choices','Audit trail design: append-only logs, tamper-evident systems','LinkedIn Friday: "What DPDP means for your startup\'s data architecture"','Create: BFSI compliance architecture checklist'] },
-  { id:'w16', phase:3, title:'Authority Acceleration', tasks:['Publish 16th LinkedIn post — reflect on what\'s working, name the post that broke containment','Convert engaged commenters from your network into a newsletter list (warm-to-owned channel)','Apply to 1 architecture panel or podcast, citing engagement from your existing audience','Build: "System Design for Indian Fintech" mini PDF guide — gate it behind newsletter signup','LinkedIn Monday: "6 months of writing about distributed systems — here\'s what happened"'] },
+  { id:'w13', phase:4, title:'Fractional CTO: First Diagnostic Framework', tasks:['Build: 30-point architecture health check template','Research: Top 5 BFSI startups your 2K-connection network already touches (tech stack analysis)','Create "cost of delay" calculator for tech debt','LinkedIn Monday: "The 3 architectural decisions that kill BFSI startups"','DM 5 founders already in your network — activate warm ties, not cold outreach'] },
+  { id:'w14', phase:4, title:'$1M→$10M Architecture Pivot Playbook', tasks:['Document the exact moment a startup needs a DB migration','Case study: Build $1M→$10M pivot plan (monolith → services)','Payment system India case study: UPI, NACH, reconciliation at scale','LinkedIn Monday: "When to split your monolith (and when not to)"','Launch fractional CTO services page — announce to your 2K connections'] },
+  { id:'w15', phase:4, title:'BFSI Regulatory Architecture', tasks:['Map DPDP Act requirements to system design decisions','PCI-DSS: What it means for your data store choices','Audit trail design: append-only logs, tamper-evident systems','LinkedIn Friday: "What DPDP means for your startup\'s data architecture"','Create: BFSI compliance architecture checklist'] },
+  { id:'w16', phase:4, title:'Authority Acceleration', tasks:['Publish 16th LinkedIn post — name the post that broke containment','Convert engaged commenters into newsletter list (warm-to-owned channel)','Apply to 1 architecture panel or podcast citing existing engagement','Build: "System Design for Indian Fintech" mini PDF — gate behind newsletter','LinkedIn Monday: "6 months of writing about distributed systems — here\'s what happened"'] },
   { id:'w17', phase:4, title:'Observability & SRE Patterns', tasks:['SRE deep dive: SLOs, SLIs, error budgets','Distributed tracing: OpenTelemetry, Jaeger, production patterns','Capacity planning: How to size a system correctly upfront','Add to CTO toolkit: Observability readiness scorecard','LinkedIn Friday: "Why your startup doesn\'t need Kubernetes yet"'] },
   { id:'w18', phase:4, title:'Chaos Engineering & Resilience', tasks:['Chaos engineering: What it is, how to sell it to founders','Failure modes catalogue: Network partitions, clock skew, cascade failures','Practice nightmare Q: Designing for Byzantine fault tolerance','LinkedIn Monday: "I ran a chaos test on a payment system. Here\'s what broke."'] },
   { id:'w19', phase:4, title:'Event-Driven Architecture Mastery', tasks:['Event sourcing: Full pattern with projections and snapshots','CQRS: When it helps, when it\'s over-engineering','Outbox pattern: Solving dual-write problems in fintech','LinkedIn Friday: "The outbox pattern saved our payment integrity"','Update CTO toolkit: Event-driven readiness checklist'] },
@@ -350,10 +390,50 @@ const CALENDAR_DATA = [
   { week:10, mon:{pillar:'scalability', topic:'Distributed tracing for payment systems: audit trail meets observability', hook:'Most observability guides assume you can sample traces. In payments, you can\'t. Here\'s how to design a dual-path system that satisfies both ops and compliance...'}, fri:{pillar:'interview', topic:'The "nightmare" system design questions that separate Staff from Senior', hook:'There\'s a class of system design question that most engineers aren\'t prepared for: Byzantine failures, global consistency, real-time + compliance. Here\'s how to approach them...'} },
   { week:11, mon:{pillar:'scalability', topic:'ML infrastructure at scale: how Anthropic serves trillion-token workloads', hook:'Serving LLMs is a different kind of distributed systems problem. KV cache, tensor parallelism, continuous batching — here\'s what I\'ve learned building AI backends...'}, fri:{pillar:'interview', topic:'Google Spanner explained in 5 minutes (for system design interviews)', hook:'TrueTime API, external consistency, Paxos groups. Most engineers can\'t explain why Spanner needs GPS clocks. Here\'s the intuition you need...'} },
   { week:12, mon:{pillar:'scalability', topic:'The outbox pattern: solving the dual-write problem once and for all', hook:'Every microservices system eventually has this bug: the DB write succeeds, the event doesn\'t publish. Or vice versa. The outbox pattern fixes this permanently...'}, fri:{pillar:'cto', topic:'DPDP Act for startup CTOs: what your architecture must do right now', hook:'India\'s DPDP Act is not a future problem. It\'s a present design constraint. Here\'s what it means for your data store, your audit trail, and your consent management...'} },
+  { week:13, mon:{pillar:'cto', topic:'The 3 architectural decisions that kill BFSI startups in year one', hook:'After 8 architecture reviews, the same three mistakes appear every time. All avoidable. All become very expensive at Series A...'}, fri:{pillar:'interview', topic:'How I structure a 45-minute system design mock (with timer)', hook:'Most candidates run out of time because they spend 20 minutes on requirements. Here\'s the exact minute-by-minute breakdown I use...'} },
+  { week:14, mon:{pillar:'cto', topic:'When to split your monolith — and when a monolith is the right answer', hook:'Microservices are not a maturity badge. Here are the 4 signals that mean you actually need to split — and the 2 signals that mean you\'re splitting too early...'}, fri:{pillar:'scalability', topic:'Read replicas vs caching: the decision tree nobody draws', hook:'Both solve read scaling. They fail in completely different ways. Here\'s when each is correct — and when you need both...'} },
+  { week:15, mon:{pillar:'cto', topic:'What DPDP means for your startup\'s data architecture today', hook:'Consent management isn\'t a legal checkbox — it\'s a schema design problem. Here\'s how to architect for DPDP without a 6-month rewrite...'}, fri:{pillar:'interview', topic:'The payment system question: my exact opening 5 minutes', hook:'I\'ve answered this at Stripe, Razorpay, and 3 fintech startups. The opening sets the tone for the entire interview. Here\'s the script...'} },
+  { week:16, mon:{pillar:'scalability', topic:'6 months of writing about distributed systems — what actually worked', hook:'Not every post landed. Two broke containment. One generated 3 CTO inquiries. Here\'s the honest breakdown of what worked and what didn\'t...'}, fri:{pillar:'cto', topic:'How I price fractional CTO work (and why hourly is a trap)', hook:'$500/hr sounds premium until you do the math on scope creep. Here\'s the retainer model that aligns incentives for both sides...'} },
+  { week:17, mon:{pillar:'scalability', topic:'Why your startup doesn\'t need Kubernetes yet (and what to use instead)', hook:'K8s solves org problems, not startup problems. Here\'s the infrastructure ladder I recommend from $0 to $10M ARR...'}, fri:{pillar:'interview', topic:'SLOs and error budgets: the system design answer that signals Staff level', hook:'Most candidates skip non-functional requirements. Mentioning SLOs in the first 10 minutes changes how the interviewer grades everything after...'} },
+  { week:18, mon:{pillar:'scalability', topic:'I ran a chaos test on a payment system. Here\'s what broke first', hook:'We killed the primary DB during a simulated Black Friday. Three things failed that our runbooks didn\'t cover. Here\'s the full post-mortem...'}, fri:{pillar:'cto', topic:'Selling chaos engineering to a founder who thinks it\'s over-engineering', hook:'Founders hear "chaos engineering" and think Netflix budget. Here\'s how I frame it as risk reduction with a 2-hour starter experiment...'} },
+  { week:19, mon:{pillar:'scalability', topic:'The outbox pattern saved our payment integrity — full implementation walkthrough', hook:'Dual-write bugs are silent killers. Here\'s the exact outbox table schema, polling strategy, and idempotency keys we use in production...'}, fri:{pillar:'interview', topic:'CQRS in interviews: when to propose it and when it\'s over-engineering', hook:'CQRS is the microservices of data patterns — everyone wants it, few need it. Here\'s the 3-question test I use to decide...'} },
+  { week:20, mon:{pillar:'cto', topic:'What I charge as a fractional CTO — and the math behind each tier', hook:'Transparency builds trust with founders. Here\'s my three-tier pricing, what\'s included, and why the Growth Partner tier is the only one I actively sell...'}, fri:{pillar:'scalability', topic:'Event sourcing projections: the part every tutorial skips', hook:'Building the event log is easy. Building fast read models from projections is where teams spend 6 months. Here\'s the snapshot + catch-up pattern...'} },
+  { week:21, mon:{pillar:'scalability', topic:'The 4 sharding mistakes that will haunt you at $100M ARR', hook:'Sharding keys are permanent tattoos. I\'ve seen two companies re-shard in production. Here are the 4 mistakes and how to avoid each one...'}, fri:{pillar:'cto', topic:'Architecture audit case study: what I found in a Series B fintech stack', hook:'Anonymous review of a $15M ARR payment startup. 3 critical issues, 2 high, 5 medium. Here\'s what I told the CTO in the first 2-hour session...'} },
+  { week:22, mon:{pillar:'scalability', topic:'Designing for Bharat scale: what Silicon Valley system design gets wrong about India', hook:'UPI, data localisation, intermittent connectivity, 3300 TPS peaks — designing for India is not designing for US minus latency. Here\'s the delta...'}, fri:{pillar:'interview', topic:'India-specific system design: UPI, NPCI, and the questions you\'ll get at Indian fintechs', hook:'Razorpay, PhonePe, and CRED all ask India-specific variants. Here\'s how to prepare beyond generic payment system design...'} },
+  { week:23, mon:{pillar:'scalability', topic:'24 weeks of system design mastery — what I know now that I didn\'t at week 1', hook:'The mental models that stuck, the ones that didn\'t, and the single habit that moved the needle most. Honest retrospective...'}, fri:{pillar:'cto', topic:'From inbound DM to signed retainer: how I close fractional CTO deals', hook:'The DM is never the close. Here\'s my 3-call framework: diagnostic → findings → proposal. With the exact questions I ask on call one...'} },
+  { week:24, mon:{pillar:'scalability', topic:'I set out to reach top 1% system design. Here\'s the truth about what it takes', hook:'Top 1% isn\'t knowing more systems. It\'s making better trade-offs under pressure, faster than everyone else in the room. Here\'s my honest scorecard...'}, fri:{pillar:'cto', topic:'Open-sourcing my system design framework — and what I\'m building next', hook:'This dashboard is now public. Here\'s why I\'m giving away the framework, what I learned building in public, and the next 6-month goals...'} },
 ];
 
-const MENTAL_MODELS = [
-  { decision: 'What\'s the core bottleneck?', yes: 'Read-heavy (10:1+ ratio)', no: 'Write-heavy or balanced' },
+const AUTHORITY_WEEKS = [
+  { week:7, title:'Activate warm network', tasks:['Publish first authority post to 2K connections','Identify top 20 eng leaders in network for engagement','Set up content repurposing: post → newsletter draft'] },
+  { week:8, title:'Break containment', tasks:['Target 5K+ impressions on Monday post','Ask 3 connections to repost with comment','Track: comments from non-connections (cold reach signal)'] },
+  { week:9, title:'Founder audience pivot', tasks:['First CTO Notes post to founder segment','DM 3 founders with architecture observation (not pitch)','Add "fractional CTO" to LinkedIn headline'] },
+  { week:10, title:'Credibility stacking', tasks:['Reference production war story in every post','Cross-link mcp-forge OSS project in scalability post','Engage on 10 posts from target founders'] },
+  { week:11, title:'AI infra positioning', tasks:['Publish ML serving post (Anthropic angle)','Connect with 5 AI infra engineers in network','Draft "AI backend architecture" consulting one-pager'] },
+  { week:12, title:'Interview + authority merge', tasks:['Post mock interview learnings (vulnerability builds trust)','Newsletter waitlist CTA in Friday post','Review: which pillar gets most inbound DMs?'] },
+  { week:13, title:'CTO toolkit launch', tasks:['Share architecture audit checklist publicly','Offer free 30-min "architecture triage" to 3 founders','Track inbound quality: founder vs engineer vs recruiter'] },
+  { week:14, title:'Services page live', tasks:['Publish fractional CTO landing page','Announce to full network with case study hook','Book first paid diagnostic call'] },
+  { week:15, title:'Regulatory authority', tasks:['DPDP post — tag 3 compliance leaders','Publish BFSI checklist as lead magnet','Guest comment on 2 fintech CTO posts'] },
+  { week:16, title:'Newsletter launch', tasks:['Convert top 50 engagers to newsletter','Send issue #1: "System Design for Indian Fintech"','Measure: open rate >40% (warm list benchmark)'] },
+  { week:17, title:'SRE credibility', tasks:['Observability post with production screenshots','Add SRE readiness scorecard to toolkit','Pitch 1 podcast: "SRE for startups that can\'t afford SRE"'] },
+  { week:18, title:'War story week', tasks:['Chaos engineering post-mortem (named, anonymised)','Share failure — builds more trust than wins','2nd paid audit engagement or proposal sent'] },
+  { week:19, title:'Pattern authority', tasks:['Outbox pattern deep-dive with code snippets','Repurpose as newsletter issue #2','Apply to 1 conference CFP (architecture track)'] },
+  { week:20, title:'Pricing transparency', tasks:['Publish pricing post (controversial = engagement)','Handle objections in comments publicly','Close or advance 1 retainer conversation'] },
+  { week:21, title:'Scale authority', tasks:['$100M sharding post with real numbers','Add case study to consulting page','3+ inbound CTO inquiries total (cumulative target)'] },
+  { week:22, title:'India moat', tasks:['Bharat scale post — differentiate from US content','Publish India BFSI architecture reference doc','Connect with 3 India fintech CTOs directly'] },
+  { week:23, title:'Landmark content', tasks:['24-week retrospective post','Update all profiles with outcomes achieved','FANG mock interviews: target 2x "strong hire"'] },
+  { week:24, title:'Open source + next chapter', tasks:['Publish this dashboard publicly','Set 6-month goals: revenue, reach, FANG apps','Celebrate — expertise moat is now compounding'] },
+];
+
+const CLEAR_HIRE_RUBRIC = [
+  { dim:'Requirements', strong:'Asks 5+ clarifying questions before designing. States assumptions explicitly. Defines scale numbers (DAU, QPS, storage). Identifies read/write ratio.', weak:'Jumps to diagram immediately. Vague scale ("millions of users"). Misses functional vs non-functional requirements.' },
+  { dim:'API Design', strong:'RESTful or gRPC with clear resource model. Idempotency keys on mutations. Pagination strategy. Versioning approach.', weak:'Generic CRUD with no error handling. No discussion of API contracts between services.' },
+  { dim:'Data Model', strong:'Schema with indexes justified. Sharding key chosen with reasoning. CAP trade-off articulated. Replication strategy stated.', weak:'Single DB for everything. No partitioning plan. "We\'ll use PostgreSQL" with no schema.' },
+  { dim:'High-Level Design', strong:'Draws 4-6 components with data flow arrows. Identifies bottleneck proactively. Discusses sync vs async between services.', weak:'Over-engineered (15 microservices). Under-engineered (single server). No clear data flow.' },
+  { dim:'Deep Dive', strong:'Picks 1-2 components and goes deep with specifics (algorithm, data structure, protocol). Shows production experience.', weak:'Stays shallow across all components. Cannot go deeper when interviewer pushes.' },
+  { dim:'Scale & Bottlenecks', strong:'Back-of-envelope math shown. Identifies top 3 bottlenecks. Proposes specific solutions with trade-offs.', weak:'"We\'ll add a cache" without cache strategy. No math. Cannot estimate QPS or storage.' },
+  { dim:'Failure Modes', strong:'Discusses single points of failure. Circuit breakers, retries, DLQ. Graceful degradation plan.', weak:'Happy path only. No mention of what happens when a service is down.' },
+  { dim:'Communication', strong:'Thinks aloud. Checks in with interviewer. Adjusts design based on hints. Manages time across sections.', weak:'Silent for long stretches. Defensive when challenged. Runs out of time on deep dive.' },
 ];
 
 // ============================================================
@@ -383,9 +463,27 @@ function phaseLabel(p) {
 }
 
 function renderWeeks(phase, containerId) {
-  const weeks = WEEKS.filter(w => w.phase === phase);
   const container = document.getElementById(containerId);
-  container.innerHTML = weeks.map((w, i) => {
+  if (phase === 3) {
+    container.innerHTML = AUTHORITY_WEEKS.map(w => {
+      const id = 'auth_w' + w.week;
+      const done = state[id] === true;
+      return `<div class="week-card ${done ? 'done' : ''}" id="wc-${id}">
+        <div class="week-header">
+          <div>
+            <span class="week-num">Week ${w.week}</span>
+            <span class="phase-label" style="background:${phaseColor(3)}22;color:${phaseColor(3)};margin-left:8px">Authority</span>
+          </div>
+          <div class="week-check ${done ? 'checked' : ''}" onclick="toggleWeek('${id}')">${done ? '✓' : ''}</div>
+        </div>
+        <div class="week-title">${w.title}</div>
+        <ul class="week-tasks">${w.tasks.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>`;
+    }).join('');
+    return;
+  }
+  const weeks = WEEKS.filter(w => w.phase === phase);
+  container.innerHTML = weeks.map((w) => {
     const done = state[w.id] === true;
     return `<div class="week-card ${done ? 'done' : ''}" id="wc-${w.id}">
       <div class="week-header">
@@ -580,12 +678,24 @@ function renderMentalModel() {
       ${[
         ['🔴 N+1 Query Problem','Calling DB in a loop. Fix: batch query or JOIN','Critical'],
         ['🔴 Synchronous Calls to External Services','Your SLA = their SLA × your calls. Fix: async + circuit breaker','Critical'],
-        ['🟡 Premature Sharding','Shard after you\'ve exhausted vertical scaling. Fix: benchmark first','High'],
-        ['🟡 Cache Everything','Cached stale financial data = compliance nightmare. Fix: TTL strategy by data type','High'],
-        ['🟠 Monolithic Event Handler','One consumer for all event types = single point of failure. Fix: consumer groups per type','Medium'],
-        ['🟠 Missing Idempotency','Any retry-able operation without idempotency key = double execution. Fix: always add idempotency token','Medium'],
-        ['🟡 Distributed Monolith','Services sharing a DB = you got the worst of both worlds. Fix: one DB per service','High'],
-        ['🔴 No Circuit Breakers','Cascade failure from one slow dependency. Fix: Hystrix/Resilience4j on all outbound calls','Critical'],
+        ['🔴 Mutable Financial Ledger','UPDATE on ledger rows = audit failure. Fix: append-only double-entry','Critical'],
+        ['🔴 No Idempotency Keys','Any retry-able operation without idempotency = double execution','Critical'],
+        ['🔴 No Circuit Breakers','Cascade failure from one slow dependency. Fix: Resilience4j on all outbound','Critical'],
+        ['🔴 Sampling Traces in Payments','Regulators see gaps. Fix: dual path — sampled for ops, full for audit','Critical'],
+        ['🟡 Premature Sharding','Shard after vertical scaling exhausted. Fix: benchmark first, shard key is permanent','High'],
+        ['🟡 Cache Everything','Stale financial data = compliance nightmare. Fix: TTL by data sensitivity','High'],
+        ['🟡 Distributed Monolith','Services sharing a DB = worst of both worlds. Fix: one DB per service','High'],
+        ['🟡 Over-Engineering for Scale','Kafka + microservices for 100 QPS. Fix: monolith until signals say split','High'],
+        ['🟡 Wrong Storage Engine','B-tree for write-heavy ingest. Fix: LSM for writes, B-tree for mixed OLTP','High'],
+        ['🟡 Fanout on Write for Celebrities','10M followers = 10M writes per tweet. Fix: hybrid push/pull model','High'],
+        ['🟠 Monolithic Event Handler','One consumer for all events = SPOF. Fix: consumer groups per event type','Medium'],
+        ['🟠 Missing DLQ','Failed async messages silently dropped. Fix: dead letter queue + alerting','Medium'],
+        ['🟠 REST Polling for Real-Time','Location/chat via polling = latency + load. Fix: WebSocket/MQTT','Medium'],
+        ['🟠 Exact Counters at Scale','COUNT(*) on billion-row table. Fix: HyperLogLog or async aggregation','Medium'],
+        ['🟠 No Cache Warming','Cold cache after deploy = DB spike. Fix: warm cache before traffic shift','Medium'],
+        ['🟡 Leader Election on Every Request','Coordination overhead kills throughput. Fix: leader handles writes only','High'],
+        ['🟡 Ignoring Clock Skew','Distributed timestamps without bounded uncertainty. Fix: logical clocks or TrueTime','High'],
+        ['🔴 Designing Happy Path Only','No failure modes = no hire. Fix: enumerate top 3 failures per component','Critical'],
       ].map(([t,d,s]) => `<div class="card card-sm">
         <div style="font-size:13px;font-weight:600;margin-bottom:6px">${t}</div>
         <div style="font-size:12px;color:var(--text2)">${d}</div>
@@ -614,23 +724,35 @@ function renderCalendar(filter) {
     <div class="cal-week" data-mon="${w.mon.pillar}" data-fri="${w.fri.pillar}">
       <div class="cal-week-header">
         <span class="cal-week-num">Week ${w.week}</span>
-        <span class="badge badge-blue">2 posts</span>
+        <span class="badge badge-blue">${(state['post_w'+w.week+'_mon']?1:0) + (state['post_w'+w.week+'_fri']?1:0)}/2 published</span>
       </div>
       <div class="cal-posts">
-        <div class="cal-post">
-          <div class="day">📝 Monday · 800 words</div>
+        <div class="cal-post ${state['post_w'+w.week+'_mon'] ? 'published' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="day">📝 Monday · 800 words</div>
+            <div class="week-check ${state['post_w'+w.week+'_mon'] ? 'checked' : ''}" onclick="togglePost('post_w${w.week}_mon')" style="width:18px;height:18px;font-size:10px">${state['post_w'+w.week+'_mon'] ? '✓' : ''}</div>
+          </div>
           <div class="topic">${w.mon.topic}</div>
           <div class="hook">${w.mon.hook}</div>
           <span class="pillar" style="background:${pillarBg(w.mon.pillar)};color:${pillarColor(w.mon.pillar)}">${pillarName(w.mon.pillar)}</span>
         </div>
-        <div class="cal-post">
-          <div class="day">💡 Friday · 300 words</div>
+        <div class="cal-post ${state['post_w'+w.week+'_fri'] ? 'published' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="day">💡 Friday · 300 words</div>
+            <div class="week-check ${state['post_w'+w.week+'_fri'] ? 'checked' : ''}" onclick="togglePost('post_w${w.week}_fri')" style="width:18px;height:18px;font-size:10px">${state['post_w'+w.week+'_fri'] ? '✓' : ''}</div>
+          </div>
           <div class="topic">${w.fri.topic}</div>
           <div class="hook">${w.fri.hook}</div>
           <span class="pillar" style="background:${pillarBg(w.fri.pillar)};color:${pillarColor(w.fri.pillar)}">${pillarName(w.fri.pillar)}</span>
         </div>
       </div>
     </div>`).join('');
+}
+
+function togglePost(id) {
+  state[id] = !state[id];
+  save();
+  renderCalendar('all');
 }
 
 function filterCal(f, btn) {
@@ -786,20 +908,195 @@ function toggleCheck(id) {
 }
 
 // ============================================================
+// RADIO + RUBRIC
+// ============================================================
+function renderRadio() {
+  document.getElementById('radio-content').innerHTML = `
+  <div class="grid grid-2" style="margin-bottom:24px">
+    <div class="card">
+      <h3>RADIO Framework (45-minute clock)</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+        ${[
+          ['R · Requirements','0–8 min','Functional + non-functional. Scale numbers. Read/write ratio. Constraints. State assumptions aloud.'],
+          ['A · API Design','8–15 min','Endpoints, request/response shapes. Idempotency on mutations. Error codes.'],
+          ['D · Data Model','15–25 min','Schema, indexes, sharding key. CAP trade-off. Replication. Storage engine choice.'],
+          ['I · Implementation','25–38 min','High-level diagram (4–6 boxes). Data flow arrows. Sync vs async. Pick 1 component to deep-dive.'],
+          ['O · Optimisation','38–45 min','Bottlenecks with math. Caching, partitioning, CDN. Failure modes. Monitoring.'],
+        ].map(([letter, time, desc]) => `<div style="padding:12px;background:var(--bg3);border-radius:8px;border-left:3px solid var(--accent)">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <strong style="font-size:13px">${letter}</strong>
+            <span style="font-size:11px;color:var(--accent);font-weight:600">${time}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.5">${desc}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h3>Mock Interview Protocol</h3>
+      <ul class="week-tasks" style="margin-top:8px">
+        <li>Record video + audio (Loom or phone) — review within 24 hrs</li>
+        <li>Peer mock bi-weekly from Wk 7 (Pramp, HelloInterview, or colleague)</li>
+        <li>Self-grade immediately after using rubric below — be harsh</li>
+        <li>Log: question, grade, top mistake, one fix for next time</li>
+        <li>Re-do same question after 2 weeks — compare recordings</li>
+        <li>Target: 3 consecutive "strong hire" before FANG applications</li>
+      </ul>
+      <div style="margin-top:16px;padding:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);border-radius:8px;font-size:13px;color:var(--text2);line-height:1.6">
+        <strong style="color:var(--green)">Opening script (memorise):</strong><br>
+        "Before I start designing, I'd like to clarify a few things — expected scale, read/write ratio, consistency requirements, and latency targets. That'll help me make the right trade-offs."
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Clear Hire vs No Hire — 8 Dimensions</h3>
+    <div style="overflow-x:auto;margin-top:12px">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead>
+        <tr style="border-bottom:1px solid var(--border);color:var(--text3)">
+          <th style="padding:10px;text-align:left">Dimension</th>
+          <th style="padding:10px;text-align:left;color:var(--green)">Strong Hire</th>
+          <th style="padding:10px;text-align:left;color:var(--red)">No Hire</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${CLEAR_HIRE_RUBRIC.map(r => `<tr style="border-bottom:1px solid rgba(42,58,92,.4)">
+          <td style="padding:10px;font-weight:600;white-space:nowrap">${r.dim}</td>
+          <td style="padding:10px;color:var(--text2)">${r.strong}</td>
+          <td style="padding:10px;color:var(--text2)">${r.weak}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// SUCCESS PATH
+// ============================================================
+const SUCCESS_GATES = [
+  { phase:'Phase 1 · Foundation', weeks:'1–6', color:'var(--green)', gates:[
+    'DDIA Ch 1–11 complete with written notes per chapter',
+    'Mental model decision tree built (can explain in 5 min)',
+    '20 anti-patterns documented with production examples',
+    'Back-of-envelope math: solve 10 estimation problems under 3 min each',
+    'Mock: Twitter timeline — graded "hire" or above',
+  ]},
+  { phase:'Phase 2 · Interview Mastery', weeks:'7–12', color:'var(--accent)', gates:[
+    'All 30 questions practiced with written frameworks',
+    '15+ questions self-graded "strong hire" on rubric',
+    '3 full 45-min mocks recorded and reviewed',
+    'RADIO timing: finish requirements in under 8 min consistently',
+    'Payment system + feed system: can whiteboard from memory',
+  ]},
+  { phase:'Phase 3 · Authority', weeks:'7–24', color:'var(--yellow)', gates:[
+    '48/48 LinkedIn posts published (2× per week)',
+    '1 post breaks 10K impressions (from 2K warm base)',
+    'Newsletter launched with 50+ subscribers from network',
+    '16+ posts published by Wk 16 — voice is recognisable',
+    '3+ inbound DMs from founders (not recruiters)',
+  ]},
+  { phase:'Phase 4 · Fractional CTO', weeks:'13–24', color:'var(--accent2)', gates:[
+    'Architecture audit checklist completed on real codebase',
+    'BFSI compliance checklist validated against 1 real startup',
+    'Fractional CTO services page live and announced',
+    '1 paid diagnostic engagement completed ($500+)',
+    '3+ paid clients or 1 retainer ($8K/mo) by Wk 24',
+  ]},
+];
+
+function renderSuccessPath() {
+  document.getElementById('success-content').innerHTML = `
+  <div class="card" style="margin-bottom:24px;border-color:rgba(16,185,129,.3)">
+    <h3>North Star (Week 24)</h3>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-top:8px">
+      You are in the <strong style="color:var(--text)">top 1%</strong> when you can: (1) design any system in 45 minutes at "strong hire" level,
+      (2) publish authority content that generates inbound CTO conversations without cold outreach,
+      (3) run a paid architecture audit that delivers actionable findings in 2 hours,
+      and (4) articulate trade-offs from production experience — not textbook recitation.
+    </p>
+  </div>
+  ${SUCCESS_GATES.map((p, i) => {
+    const gateId = 'gate_p' + (i+1);
+  const done = state[gateId] || [];
+  return `<div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span class="badge" style="background:${p.color}22;color:${p.color}">${p.weeks}</span>
+      <h3 style="margin:0">${p.phase}</h3>
+      <span style="margin-left:auto;font-size:12px;color:var(--text3)">${done.length}/${p.gates.length} gates</span>
+    </div>
+    ${p.gates.map((g, j) => {
+      const id = gateId + '_' + j;
+      const checked = state[id] === true;
+      return `<div class="checklist-item">
+        <div class="check-box ${checked ? 'checked' : ''}" onclick="toggleGate('${id}')">${checked ? '✓' : ''}</div>
+        <div class="ci-text"><div class="ci-title">${g}</div></div>
+      </div>`;
+    }).join('')}
+  </div>`;
+  }).join('')}
+  <div class="card">
+    <h3>Failure Modes — Do Not Skip</h3>
+    <div class="grid grid-2" style="gap:12px;margin-top:8px">
+      ${[
+        ['Grinding 100 problems shallowly','Deep mastery of 30 > surface knowledge of 100'],
+        ['Posting without engaging comments','First 2 hrs after publish = algorithm boost window'],
+        ['Cold outreach for CTO clients','Your 2K warm network is the entire GTM — activate it'],
+        ['Skipping mocks until Wk 12','Start timed mocks at Wk 7 — calibration takes weeks'],
+        ['Building toolkit but never using it','Run audit on real codebase by Wk 14 or it stays theoretical'],
+        ['Advancing phases with red gates','Gates exist because skipping them is how 90% stall at "good enough"'],
+      ].map(([t,d]) => `<div style="padding:12px;background:var(--bg3);border-radius:8px">
+        <div style="font-size:13px;font-weight:600;color:var(--red);margin-bottom:4px">⚠ ${t}</div>
+        <div style="font-size:12px;color:var(--text2)">${d}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function toggleGate(id) {
+  state[id] = !state[id];
+  save();
+  renderSuccessPath();
+}
+
+function editMetric(key) {
+  const current = state.metrics?.[key] ?? 0;
+  const val = prompt('Update value:', current);
+  if (val === null) return;
+  const num = parseInt(val, 10);
+  if (isNaN(num)) return;
+  if (!state.metrics) state.metrics = {};
+  state.metrics[key] = num;
+  save();
+  updateMetricsDisplay();
+}
+
+function updateMetricsDisplay() {
+  const m = state.metrics || {};
+  ['clearHireQs','linkedinReach','ctoDms','speaking'].forEach(k => {
+    const el = document.getElementById('metric-' + k);
+    if (el) el.textContent = m[k] ?? 0;
+  });
+}
+
+// ============================================================
 // PROGRESS
 // ============================================================
 function updateProgress() {
   const totalWeeks = WEEKS.length;
   const doneWeeks = WEEKS.filter(w => state[w.id]).length;
+  const doneAuthWeeks = AUTHORITY_WEEKS.filter(w => state['auth_w' + w.week]).length;
   const totalQ = QUESTIONS.length;
   const doneQ = QUESTIONS.filter(q => state['q_'+q.id]).length;
+  const totalPosts = CALENDAR_DATA.length * 2;
+  const donePosts = CALENDAR_DATA.reduce((n, w) => n + (state['post_w'+w.week+'_mon']?1:0) + (state['post_w'+w.week+'_fri']?1:0), 0);
 
-  const globalPct = Math.round((doneWeeks / totalWeeks) * 100);
+  const globalPct = Math.round(((doneWeeks + doneAuthWeeks) / (totalWeeks + AUTHORITY_WEEKS.length)) * 100);
   document.getElementById('globalProg').style.width = globalPct + '%';
   document.getElementById('globalPct').textContent = globalPct + '% complete';
 
   document.getElementById('stat-weeks').textContent = doneWeeks + '/' + totalWeeks;
   document.getElementById('stat-qs').textContent = doneQ + '/' + totalQ;
+  document.getElementById('stat-posts').textContent = donePosts + '/' + totalPosts;
 
   const totalChecks = AUDIT_ITEMS.length + BFSI_CHECKLIST.length;
   const doneChecks = AUDIT_ITEMS.filter(i => state['audit_'+i.id]).length + BFSI_CHECKLIST.filter(i => state['bfsi_'+i.id]).length;
@@ -807,16 +1104,26 @@ function updateProgress() {
 
   const p1 = WEEKS.filter(w => w.phase===1);
   const p2 = WEEKS.filter(w => w.phase===2);
-  const p3 = WEEKS.filter(w => w.phase===3);
   const p4 = WEEKS.filter(w => w.phase===4);
-  const pct = (arr) => Math.round(arr.filter(w => state[w.id]).length / arr.length * 100);
+  const pct = (arr) => arr.length ? Math.round(arr.filter(w => state[w.id]).length / arr.length * 100) : 0;
+  const p3pct = AUTHORITY_WEEKS.length ? Math.round(AUTHORITY_WEEKS.filter(w => state['auth_w'+w.week]).length / AUTHORITY_WEEKS.length * 100) : 0;
 
-  ['p1','p2','p3','p4'].forEach((p,i) => {
-    const arr = [p1,p2,p3,p4][i];
-    const v = pct(arr);
-    document.getElementById(p+'bar').style.width = v + '%';
-    document.getElementById(p+'pct').textContent = v + '%';
-  });
+  document.getElementById('p1bar').style.width = pct(p1) + '%';
+  document.getElementById('p1pct').textContent = pct(p1) + '%';
+  document.getElementById('p2bar').style.width = pct(p2) + '%';
+  document.getElementById('p2pct').textContent = pct(p2) + '%';
+  document.getElementById('p3bar').style.width = p3pct + '%';
+  document.getElementById('p3pct').textContent = p3pct + '%';
+  document.getElementById('p4bar').style.width = pct(p4) + '%';
+  document.getElementById('p4pct').textContent = pct(p4) + '%';
+
+  const currentWeekEl = document.getElementById('currentWeek');
+  if (currentWeekEl) {
+    const firstIncomplete = WEEKS.find(w => !state[w.id]);
+    currentWeekEl.textContent = firstIncomplete ? weekNum(firstIncomplete.id) : 24;
+  }
+
+  updateMetricsDisplay();
 }
 
 // ============================================================
@@ -827,6 +1134,8 @@ renderQuestions('all');
 renderMentalModel();
 renderCalendar('all');
 renderToolkit();
+renderRadio();
+renderSuccessPath();
 updateProgress();
 </script>
 </body>
